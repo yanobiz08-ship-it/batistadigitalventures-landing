@@ -23,7 +23,7 @@ S = {
 "heroEyebrow": ("BATISTA DIGITAL VENTURES LLC · LOMPOC, CALIFORNIA", "BATISTA DIGITAL VENTURES LLC · LOMPOC, CALIFORNIA"),
 "heroTitleLead": ("Convertimos su idea en ", "We turn your idea into "),
 "heroTitleAccent": ("una app, un sitio web o un sistema que funciona.", "an app, a website, or a system that works."),
-"heroOutcome": ("Nuestro objetivo: más clientes, mejores sistemas y menos trabajo manual.", "Our goal: more leads, better systems, and less manual work."),
+"heroOutcome": ("Nuestro objetivo: ayudarle a conseguir más clientes y dedicar menos tiempo al trabajo manual.", "Our goal: help you get more customers and spend less time on manual work."),
 "heroLead": ("BDV ayuda a los negocios a crecer con páginas web, apps, automatización y sistemas digitales a la medida. Los construimos, automatizamos y mantenemos, en español y en inglés. Usted recibe el alcance por escrito, paga por etapas y el código es suyo al liquidar.", "BDV helps businesses grow through websites, apps, automation and custom digital systems. We build, automate, and maintain them, in English and Spanish. You get the scope in writing, pay in milestones, and own your code once it's paid in full."),
 "heroCtaQuote": ("Solicite una consulta gratuita", "Request a free consultation"),
 "heroNote": ("Consulta gratuita, sin costo · Le respondemos por correo", "Free consultation, no cost · We reply by email"),
