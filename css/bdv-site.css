@@ -111,6 +111,7 @@ textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
 .nav-cta { padding: 6px 8px; font-size: 0.66rem; min-height: 30px; white-space: nowrap; line-height: 1.1; }
 .text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--gold-bright); font-weight: 650; border-bottom: 1px solid var(--gold-border); padding-bottom: 2px; }
 .text-link:hover { border-color: var(--gold-bright); }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
 /* ---------- Generic sections ---------- */
 .section { padding: 28px 0; }
