@@ -108,7 +108,9 @@ def gallery(gid, items, framed, label, note_key=None):
             <button type="button" class="gallery-btn gallery-next" data-gallery-next aria-controls="{gid}" aria-label="{t("galleryNext")}">›</button>{note}
           </div>'''
 
-def project(pid, name, kind, badge_key, badge_cls, desc, status, link_key, url, gal, case=''):
+def project(pid, name, kind, badge_key, badge_cls, desc, status, link_key, url, gal, case='', store=None):
+    # store = (label key, App Store URL): optional second link, shown only for apps already published.
+    store_link = (f'\n              <a class="text-link" href="{store[1]}" target="_blank" rel="noopener noreferrer"><span>{t(store[0])}</span> @@ICON:ext@@</a>' if store else '')
     return f'''        <article class="project" id="{pid}">
           <div class="project-info">
             <div class="project-badges"><span class="status-badge {badge_cls}">{t(badge_key)}</span></div>
@@ -116,7 +118,9 @@ def project(pid, name, kind, badge_key, badge_cls, desc, status, link_key, url, 
             <h3 class="project-title">{name}</h3>
             <p class="project-desc">{t(desc)}</p>{case}
             <p class="project-status">{t(status)}</p>
-            <a class="text-link" href="{url}" target="_blank" rel="noopener noreferrer"><span>{t(link_key)}</span> @@ICON:ext@@</a>
+            <div class="project-links">
+              <a class="text-link" href="{url}" target="_blank" rel="noopener noreferrer"><span>{t(link_key)}</span> @@ICON:ext@@</a>{store_link}
+            </div>
           </div>
 {gal}
         </article>'''
@@ -145,8 +149,9 @@ CASE_GY = """
             </div>"""
 
 PROJ = [
- project('proyecto-merqox','MERQOX','mqKind','badgeSoon','is-soon','mqDesc','mqStatusNote','mqLink','https://merqox.com',
-         gallery('merqox-gallery', MQ, False, 'MERQOX', 'demoData')),
+ project('proyecto-merqox','MERQOX','mqKind','badgeAppStore','is-live','mqDesc','mqStatusNote','mqLink','https://merqox.com',
+         gallery('merqox-gallery', MQ, False, 'MERQOX', 'demoData'),
+         store=('mqStoreLink', 'https://apps.apple.com/us/app/merqox/id6825904090')),
  project('proyecto-trivlo','TRIVLO','trKind','badgeSoon','is-soon','trDesc','trStatusNote','trLink','https://trivlopro.com',
          gallery('trivlo-gallery', TR, True, 'TRIVLO')),
  project('proyecto-gy','GY Roadside Solutions','gyKind','badgeLiveClient','is-live','gyDesc','gyStatusNote','gyLink','https://gyroadsidesolutions.com',
