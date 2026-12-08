@@ -1,6 +1,5 @@
 /* Batista Digital Ventures - Phase 2 page behavior:
- *  - single quote form (Worker action "request_services") and partner application form
- *    (Worker action "partner_application", stored separately) - same Worker endpoint
+ *  - single quote form (Worker action "request_services") - same Worker endpoint
  *  - "Cotizar este servicio" buttons preselect the service type
  *  - portfolio galleries (prev / next buttons; swipe / scroll natively)
  *  - "Consultar mi proyecto" opens the read-only client viewer built by bdv-ops-panel.js
@@ -114,8 +113,6 @@
     });
   }
 
-  /* ---------- Partner application form ---------- */
-  var partnerForm = document.getElementById("bdv-partner-form");
   function prefillTimezone() {
     var tz = document.getElementById("pf-tz");
     if (tz && !tz.value) {
@@ -125,30 +122,6 @@
     }
   }
   prefillTimezone();
-  if (partnerForm) {
-    partnerForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!validate(partnerForm)) {
-        setMsg(partnerForm, tr("formMissing"), "error");
-        return;
-      }
-      var g = function (id) { return (document.getElementById(id).value || "").trim(); };
-      var specSel = document.getElementById("pf-specialty");
-      // Dedicated Worker action (since 2026-11-25): stored apart from client requests,
-      // with its own admin email and a bilingual confirmation to the applicant.
-      post(partnerForm, {
-        action: "partner_application",
-        lang: lang(),
-        name: g("pf-name"),
-        email: g("pf-email").toLowerCase(),
-        portfolio: g("pf-portfolio"),
-        specialty: optionLabel(specSel) || specSel.value,
-        timezone: g("pf-tz"),
-        notes: g("pf-notes"),
-        company_url: document.getElementById("pf-company-url").value
-      }, g("pf-name"), "partner");
-    });
-  }
 
   /* ---------- CTA helpers ---------- */
   document.addEventListener("click", function (e) {

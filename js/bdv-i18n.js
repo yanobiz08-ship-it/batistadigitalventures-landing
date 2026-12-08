@@ -6,12 +6,9 @@
 (function () {
   var translations = {
   "es": {
-    "cfDetailPartner": "Revisaremos tu perfil y tu trabajo; si hay un siguiente paso, te escribiremos. Referencia: {ref}.",
     "cfDetailQuote": "Revisaremos tu proyecto y te responderemos por correo con los siguientes pasos. Referencia: {ref}.",
-    "cfGreetPartner": "Gracias, {name}. Recibimos tu postulación a la red de partners de BDV y te enviamos una confirmación a tu correo.",
     "cfGreetQuote": "Gracias, {name}. Recibimos tu solicitud y te enviamos una confirmación a tu correo.",
     "cfOk": "Entendido",
-    "cfTitlePartner": "Postulación recibida",
     "cfTitleQuote": "Solicitud recibida",
     "coConsent": "He leído y acepto esta orden de cambio: el trabajo adicional, su monto y que forma parte de mi SOW y de los Términos de Servicio. Acepto firmarla y recibir sus registros de forma electrónica (E-SIGN / UETA).",
     "formErr": "No se pudo enviar. Inténtelo de nuevo o escríbanos a contact@batistadigitalventures.com.",
@@ -94,12 +91,9 @@
     "trkWhenNow": "ahora"
   },
   "en": {
-    "cfDetailPartner": "We'll review your profile and your work; if there's a next step, we'll email you. Reference: {ref}.",
     "cfDetailQuote": "We'll review your project and reply by email with the next steps. Reference: {ref}.",
-    "cfGreetPartner": "Thanks, {name}. We received your application to the BDV partner network and sent a confirmation to your email.",
     "cfGreetQuote": "Thanks, {name}. We received your request and sent a confirmation to your email.",
     "cfOk": "Got it",
-    "cfTitlePartner": "Application received",
     "cfTitleQuote": "Request received",
     "coConsent": "I have read and agree to this change order: the extra work, its amount, and that it is part of my SOW and the Terms of Service. I agree to sign it and receive its records electronically (E-SIGN / UETA).",
     "formErr": "We couldn't send it. Try again or email contact@batistadigitalventures.com.",
