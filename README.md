@@ -36,6 +36,15 @@ cards/portfolio/process/FAQ generators, guide sources, JSON-LD, sitemap and the 
 if a key is missing or unused. It also adds `?v=<content hash>` to every stylesheet/script URL so a deploy never
 mixes new HTML with CSS/JS cached by the CDN. Asset URLs are root-relative (`/css/…`) so every page shares them.
 
+## Partner network (hidden)
+Since December 2026 the public partner network is hidden (`SHOW_PARTNERS = False` in `tools/site-src/build.py`): the home
+partner section and its application form, the footer "Partner Network" link, the partner form script, its CSS, the
+partner wording of Terms 12 (the subcontractor disclosure stays) and the partner confirmation texts are not generated.
+Nothing was deleted: the content stays in the sources between `[[partners: ...]]` markers (text used only while hidden goes
+in `[[no-partners: ...]]`). Set `SHOW_PARTNERS = True` and run `python3 tools/site-src/build.py` to publish it again.
+`css/bdv-site.css`, `js/bdv-site.js` and `js/brand-media.js` are generated from `tools/site-src/assets/` — edit them there.
+The private admin/partner panel (`#bdv-ops`) and the Worker `partner_application` endpoint are unchanged.
+
 ## Backend (Cloudflare Worker `bdv-backend-api`)
 All forms use the same Worker endpoint (`BDV_CORE.apiUrl`):
 - quote form → `action: "request_services"`;

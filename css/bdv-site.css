@@ -118,8 +118,7 @@ textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
 /* Alternate sections are contained panels with the same edges, fill and border as the trust bar (.trust-list). */
 .section-alt > .container, .quote-section > .container { width: calc(min(100%, var(--max-w)) - 2 * var(--gutter)); max-width: none; padding: var(--panel-pad); background: rgba(13, 18, 29, 0.75); border: 1px solid var(--line); border-radius: 18px; }
 .section-head { max-width: 760px; margin-bottom: 32px; }
-.section-head h2, .partners-copy h2, .founder-head h2, .quote-copy h2 { font-size: clamp(1.6rem, 4.6vw, 2.4rem); margin-bottom: 12px; }
-.partners-band .partners-copy h2 { font-size: clamp(1.25rem, 3.4vw, 1.6rem); }
+.section-head h2, .founder-head h2, .quote-copy h2 { font-size: clamp(1.6rem, 4.6vw, 2.4rem); margin-bottom: 12px; }
 .kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 10px; }
 .section-desc { color: var(--text-secondary); font-size: 1.02rem; }
 .fine-print { color: var(--text-muted); font-size: 0.82rem; margin-top: 18px; }
@@ -259,16 +258,6 @@ html.offer-on .svc-price .price-normal { font-size: 1rem; }
 .tracker-cta { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: 18px; border: 1px dashed var(--gold-border); border-radius: var(--radius-md); }
 .tracker-cta p { color: var(--text-secondary); }
 
-/* ---------- Partners ---------- */
-.partners-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: start; }
-.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-.steps li { display: flex; gap: 14px; align-items: flex-start; }
-.step-n { flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; color: var(--gold-bright); border: 1px solid var(--gold-border-strong); background: var(--gold-soft); }
-.steps strong { display: block; margin-bottom: 2px; }
-.steps p { color: var(--text-secondary); font-size: 0.92rem; }
-.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { font-size: 0.82rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); }
-
 /* ---------- Forms ---------- */
 .card-form { background: var(--bg-card); border: 1px solid var(--gold-border); border-radius: var(--radius-lg); padding: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35); }
 .card-form h3 { font-size: 1.2rem; color: var(--gold-bright); }
@@ -376,7 +365,6 @@ html.offer-on .svc-price .price-normal { font-size: 1rem; }
   .pillar-build { grid-column: auto; }
   .project { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); padding: 30px; align-items: center; }
   .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .partners-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; }
   .founder-grid { grid-template-columns: 168px minmax(0, 1fr); gap: 12px 36px; align-items: start; }
   .founder-photo { width: 168px; grid-row: 1 / span 2; }
   .founder-copy { grid-column: 2; }

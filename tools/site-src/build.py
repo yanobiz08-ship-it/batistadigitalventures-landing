@@ -5,11 +5,41 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 os.chdir(HERE)
+
+# Partner network (public section, footer link, application form and its script, its CSS, the
+# partner wording of Terms 12 and the partner confirmation texts). Hidden from the public site
+# since December 2026 while BDV focuses on its first clients. Sources keep everything between
+# [[partners: ...]] markers (text for when it is hidden goes in [[no-partners: ...]]); set True to publish it again.
+# The private admin/partner panel (#bdv-ops) and the Worker are not affected by this flag.
+SHOW_PARTNERS = False
+PARTNER_MARK = re.compile(r'\[\[(partners|no-partners):(.*?)\]\]', re.S)
+def partners(text):
+    """[[partners: ...]] is kept only when SHOW_PARTNERS; [[no-partners: ...]] only when it is False.
+    Block form: a marker alone on its line also takes its line break with it when dropped.
+    Inline form: [[partners: and partner application form]] inside a line."""
+    def keep(m):
+        return (m.group(1) == 'partners') == SHOW_PARTNERS
+    def block(m):
+        if (m.group(2) == 'partners') != SHOW_PARTNERS:
+            return ''
+        body = m.group(3)
+        body = body[1:] if body.startswith('\n') else body
+        # The match swallows the line break after the closing marker; give it back.
+        return m.group(1) + body + '\n'
+    # Block markers: the opening marker starts a line, the closing marker is alone on its line.
+    block_re = re.compile(r'(?m)^([ \t]*)\[\[(partners|no-partners):(.*?)\n[ \t]*\]\][ \t]*\n', re.S)
+    text = block_re.sub(block, text)
+    text = PARTNER_MARK.sub(lambda m: m.group(2) if keep(m) else '', text)
+    assert '[[partners:' not in text and '[[no-partners:' not in text
+    # A dropped block between two blank lines would leave a double blank line; keep a single one.
+    return re.sub(r'\n[ \t]*\n[ \t]*\n', '\n\n', text)
 PHONE_TEL, PHONE_SHOW, PHONE_LD = '+18058035695', '(805) 803-5695', '+1-805-803-5695'  # business line: tel: link, visible text, JSON-LD
 SHELL = open('template.html').read()  # <head>, header, footer and scripts shared by every page
 T = open('home.html').read()          # home page <main>
 G = open('guide.html').read()         # pricing guide <main>
 A = open('apps.html').read()          # app development <main>
+PARTNER_SOURCES = [SHELL, T]          # templates before resolving the partner markers (unused-key check)
+SHELL, T = partners(SHELL), partners(T)
 
 ICONS = {
  'shield': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
@@ -281,13 +311,25 @@ NF = open('404.html').read()
 used = set(re.findall(r'§(\w+)§', SHELL + T + G + A)) | set(re.findall(r'§(\w+)(?:\.es)?§', NF)) | {'pageTitle', 'metaDesc', 'gTitle', 'gMetaDesc', 'apTitle', 'apMetaDesc', 'gSrcAria'}
 missing = used - set(S)
 assert not missing, missing
+# Stylesheets and scripts that contain partner markers: tools/site-src/assets/<name> is the source,
+# the file served from css/ or js/ is generated from it (same content when SHOW_PARTNERS is True).
+ASSET_SOURCES = {'bdv-site.css': 'css', 'bdv-site.js': 'js', 'brand-media.js': 'js'}
+asset_src = {name: open(os.path.join('assets', name)).read() for name in ASSET_SOURCES}
+for name, folder in ASSET_SOURCES.items():
+    open(os.path.join(REPO, folder, name), 'w').write(partners(asset_src[name]))
+
 # Keys used from JavaScript (passed to BDV_t / tr as quoted strings) count as used too; only those are
 # shipped in js/bdv-i18n.js, because everything else is already rendered into each language's HTML.
+def quoted_keys(text):
+    return set(re.findall(r'["\'](\w+)["\']', text)) & set(S)
 js_used = set()
 for js_file in ('bdv-site.js', 'bdv-ops-panel.js', 'brand-media.js', 'bdv-sow-signer.js'):
-    js_used |= set(re.findall(r'["\'](\w+)["\']', open(os.path.join(REPO, 'js', js_file)).read()))
-js_used &= set(S)
-unused = set(S) - used - js_used
+    js_used |= quoted_keys(open(os.path.join(REPO, 'js', js_file)).read())
+# Keys that only the hidden partner content uses stay in strings.py / the asset sources for later.
+source_keys = set(re.findall(r'§(\w+)§', ''.join(PARTNER_SOURCES)))
+for text in asset_src.values():
+    source_keys |= quoted_keys(text)
+unused = set(S) - used - js_used - source_keys
 assert not unused, f'unused i18n keys: {sorted(unused)}'
 dicts = {lang: {k: S[k][i] for k in sorted(js_used)} for i, lang in enumerate(('es', 'en'))}
 js = open('i18n-runtime.js').read().replace('/*__DICT__*/', json.dumps(dicts, ensure_ascii=False, indent=2))
