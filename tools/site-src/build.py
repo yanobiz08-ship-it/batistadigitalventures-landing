@@ -183,8 +183,9 @@ PROJ = [
          gallery('merqox-gallery', MQ, False, 'MERQOX', 'demoData'),
          stores=[('mqStoreLink', 'https://apps.apple.com/us/app/merqox/id6825904090'),
                  ('mqPlayLink', 'https://play.google.com/store/apps/details?id=com.yanobat.merqox')]),
- project('proyecto-trivlo','TRIVLO','trKind','badgeSoon','is-soon','trDesc','trStatusNote','trLink','https://trivlopro.com',
-         gallery('trivlo-gallery', TR, True, 'TRIVLO')),
+ project('proyecto-trivlo','TRIVLO','trKind','badgePlay','is-live','trDesc','trStatusNote','trLink','https://trivlopro.com',
+         gallery('trivlo-gallery', TR, True, 'TRIVLO'),
+         stores=[('trPlayLink', 'https://play.google.com/store/apps/details?id=com.yanobat.trivlopro')]),
  project('proyecto-gy','GY Roadside Solutions','gyKind','badgeLiveClient','is-live','gyDesc','gyStatusNote','gyLink','https://gyroadsidesolutions.com',
          gallery('gy-gallery', GY, False, 'GY Roadside Solutions'), CASE_GY),
 ]

@@ -211,7 +211,6 @@ html.offer-on .svc-price .price-normal { font-size: 1rem; }
 .project-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
 .status-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.status-badge.is-soon { color: var(--gold-bright); background: var(--gold-soft); border: 1px solid var(--gold-border-strong); }
 .status-badge.is-live { color: var(--emerald); background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.45); }
 .project-title { font-size: clamp(1.6rem, 5vw, 2.1rem); margin-bottom: 10px; }
 .project-desc { color: var(--text-secondary); margin-bottom: 10px; }
