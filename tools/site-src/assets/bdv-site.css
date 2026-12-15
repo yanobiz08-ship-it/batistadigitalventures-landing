@@ -334,6 +334,22 @@ html.offer-on .svc-price .price-normal { font-size: 1rem; }
 .footer-bottom { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
 .footer-marks { max-width: 90ch; margin-top: 8px; font-size: 0.74rem; line-height: 1.5; }
 
+/* ---------- Cookie banner (bdv-consent.js) ---------- */
+.bdv-consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; background: var(--bg-elevated); border-top: 1px solid var(--gold-border-strong); box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45); padding: 14px 0; max-height: 70vh; overflow-y: auto; }
+.bdv-consent[hidden] { display: none; }
+.bdv-consent-inner { display: flex; flex-direction: column; gap: 12px; }
+.bdv-consent-text strong { color: var(--text-primary); }
+.bdv-consent-text p { margin: 4px 0 0; font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
+.bdv-consent-actions { display: flex; gap: 10px; }
+.bdv-consent-actions .btn { flex: 1 1 0; }
+html.bdv-consent-open body { padding-bottom: var(--bdv-consent-h, 0px); }
+@media (min-width: 820px) {
+  .bdv-consent-inner { flex-direction: row; align-items: center; gap: 24px; }
+  .bdv-consent-text { flex: 1 1 auto; }
+  .bdv-consent-actions { flex: 0 0 auto; }
+  .bdv-consent-actions .btn { flex: 0 0 auto; min-width: 120px; }
+}
+
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {
   :root { --gutter: 24px; --panel-pad: 36px 28px; }
