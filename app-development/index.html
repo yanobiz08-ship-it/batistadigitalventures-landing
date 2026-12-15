@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="stylesheet" href="/css/bdv-site.css?v=6a54d95411" />
+  <link rel="stylesheet" href="/css/bdv-site.css?v=cdc0dae15d" />
   <link rel="stylesheet" href="/css/brand-media.css?v=10973d830c" />
   <script type="application/ld+json">
   {
@@ -620,14 +620,30 @@
         <button type="button" class="bdv-link-btn" data-legal="privacy">Privacy Policy</button>
         <span class="bdv-legal-dot" aria-hidden="true">•</span>
         <button type="button" class="bdv-link-btn" data-legal="accessibility">Accessibility</button>
+        <span class="bdv-legal-dot" aria-hidden="true">•</span>
+        <button type="button" class="bdv-link-btn" data-consent-open>Cookie preferences</button>
       </div>
       <p class="footer-marks">App Store is a service mark of Apple Inc.; Google Play is a trademark of Google LLC; D-U-N-S® is a registered trademark of Dun &amp; Bradstreet. Other marks belong to their owners; naming them doesn&#x27;t imply sponsorship or endorsement.</p>
     </div>
   </footer>
 
+  <div id="bdv-consent" class="bdv-consent" role="region" aria-labelledby="bdv-consent-title" tabindex="-1" hidden>
+    <div class="container bdv-consent-inner">
+      <div class="bdv-consent-text">
+        <strong id="bdv-consent-title">Cookies and privacy</strong>
+        <p>This site sets no cookies of its own and uses no advertising or tracking. Cloudflare, which delivers the site, applies security protections and cookie-free visit statistics that this choice cannot switch off. If we add optional cookies later, they will stay off unless you accept them. Your choice is saved in this browser. <button type="button" class="bdv-link-btn" data-legal="privacy">Privacy Policy</button></p>
+      </div>
+      <div class="bdv-consent-actions">
+        <button type="button" class="btn btn-secondary" data-consent="accepted">Accept</button>
+        <button type="button" class="btn btn-secondary" data-consent="rejected">Reject</button>
+      </div>
+    </div>
+  </div>
+
   <script src="/js/bdv-i18n.js?v=dc0de16e97"></script>
-  <script src="/js/brand-media.js?v=10e61f901d" defer></script>
+  <script src="/js/brand-media.js?v=d7d3c24bed" defer></script>
   <script src="/js/bdv-site.js?v=146e46e4cd" defer></script>
+  <script src="/js/bdv-consent.js?v=c87e13e1ed" defer></script>
   <script src="/js/bdv-a11y.js?v=894771ec5e" defer></script>
 </body>
 </html>

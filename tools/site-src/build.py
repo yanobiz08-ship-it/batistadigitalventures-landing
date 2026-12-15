@@ -315,7 +315,7 @@ missing = used - set(S)
 assert not missing, missing
 # Stylesheets and scripts that contain partner markers: tools/site-src/assets/<name> is the source,
 # the file served from css/ or js/ is generated from it (same content when SHOW_PARTNERS is True).
-ASSET_SOURCES = {'bdv-site.css': 'css', 'bdv-site.js': 'js', 'brand-media.js': 'js'}
+ASSET_SOURCES = {'bdv-site.css': 'css', 'bdv-site.js': 'js', 'brand-media.js': 'js', 'bdv-consent.js': 'js'}
 asset_src = {name: open(os.path.join('assets', name)).read() for name in ASSET_SOURCES}
 for name, folder in ASSET_SOURCES.items():
     open(os.path.join(REPO, folder, name), 'w').write(partners(asset_src[name]))
@@ -354,11 +354,11 @@ PAGES = {
               'preload': '<link rel="preload" as="image" href="/assets/img/portfolio/trivlo-hero-device.webp" type="image/webp" fetchpriority="high" />\n  ',
               # Admin panel (#bdv-ops), client viewer and SOW links (?sow=) live on the home page only;
               # SOW and change-order links point to the Spanish home (/es/), the language of those documents.
-              'scripts': '  <script src="/js/bdv-ops-panel.js" defer></script>\n  <script src="/js/bdv-sow-signer.js" defer></script>\n', 'assets': 8},
+              'scripts': '  <script src="/js/bdv-ops-panel.js" defer></script>\n  <script src="/js/bdv-sow-signer.js" defer></script>\n', 'assets': 9},
     'guide': {'paths': {'en': 'how-much-does-a-website-cost/', 'es': 'es/cuanto-cuesta-una-pagina-web/'}, 'main': G, 'title': 'gTitle', 'desc': 'gMetaDesc',
-              'og_type': 'article', 'preload': '', 'scripts': '', 'assets': 6, 'crumb': 'gCrumb', 'faq': GUIDE_FAQ},
+              'og_type': 'article', 'preload': '', 'scripts': '', 'assets': 7, 'crumb': 'gCrumb', 'faq': GUIDE_FAQ},
     'apps':  {'paths': {'en': 'app-development/', 'es': 'es/desarrollo-de-apps/'}, 'main': A, 'title': 'apTitle', 'desc': 'apMetaDesc',
-              'og_type': 'website', 'preload': '', 'scripts': '', 'assets': 6, 'crumb': 'apCrumb', 'faq': APP_FAQ},
+              'og_type': 'website', 'preload': '', 'scripts': '', 'assets': 7, 'crumb': 'apCrumb', 'faq': APP_FAQ},
 }
 GUIDE_EN_IDS = {'tipos': 'types', 'factores': 'factors', 'mantenimiento': 'maintenance', 'alertas': 'alerts',
                'preguntas': 'faq', 'fuentes': 'sources'}

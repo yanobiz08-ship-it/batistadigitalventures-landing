@@ -95,14 +95,30 @@
         <button type="button" class="bdv-link-btn" data-legal="privacy">§legalPrivacyBtn§</button>
         <span class="bdv-legal-dot" aria-hidden="true">•</span>
         <button type="button" class="bdv-link-btn" data-legal="accessibility">§legalA11yBtn§</button>
+        <span class="bdv-legal-dot" aria-hidden="true">•</span>
+        <button type="button" class="bdv-link-btn" data-consent-open>§legalCookiesBtn§</button>
       </div>
       <p class="footer-marks">§footMarks§</p>
     </div>
   </footer>
 
+  <div id="bdv-consent" class="bdv-consent" role="region" aria-labelledby="bdv-consent-title" tabindex="-1" hidden>
+    <div class="container bdv-consent-inner">
+      <div class="bdv-consent-text">
+        <strong id="bdv-consent-title">§consentTitle§</strong>
+        <p>§consentText§ <button type="button" class="bdv-link-btn" data-legal="privacy">§legalPrivacyBtn§</button></p>
+      </div>
+      <div class="bdv-consent-actions">
+        <button type="button" class="btn btn-secondary" data-consent="accepted">§consentAccept§</button>
+        <button type="button" class="btn btn-secondary" data-consent="rejected">§consentReject§</button>
+      </div>
+    </div>
+  </div>
+
   <script src="/js/bdv-i18n.js"></script>
   <script src="/js/brand-media.js" defer></script>
   <script src="/js/bdv-site.js" defer></script>
+  <script src="/js/bdv-consent.js" defer></script>
 @@HOME_SCRIPTS@@  <script src="/js/bdv-a11y.js" defer></script>
 </body>
 </html>
