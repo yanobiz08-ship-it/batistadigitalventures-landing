@@ -138,9 +138,9 @@ def gallery(gid, items, framed, label, note_key=None):
             <button type="button" class="gallery-btn gallery-next" data-gallery-next aria-controls="{gid}" aria-label="{t("galleryNext")}">›</button>{note}
           </div>'''
 
-def project(pid, name, kind, badge_key, badge_cls, desc, status, link_key, url, gal, case='', store=None):
-    # store = (label key, App Store URL): optional second link, shown only for apps already published.
-    store_link = (f'\n              <a class="text-link" href="{store[1]}" target="_blank" rel="noopener noreferrer"><span>{t(store[0])}</span> @@ICON:ext@@</a>' if store else '')
+def project(pid, name, kind, badge_key, badge_cls, desc, status, link_key, url, gal, case='', stores=()):
+    # stores = [(label key, store URL), ...]: extra links, only for apps already published.
+    store_links = ''.join(f'\n              <a class="text-link" href="{u}" target="_blank" rel="noopener noreferrer"><span>{t(k)}</span> @@ICON:ext@@</a>' for k, u in stores)
     return f'''        <article class="project" id="{pid}">
           <div class="project-info">
             <div class="project-badges"><span class="status-badge {badge_cls}">{t(badge_key)}</span></div>
@@ -149,7 +149,7 @@ def project(pid, name, kind, badge_key, badge_cls, desc, status, link_key, url, 
             <p class="project-desc">{t(desc)}</p>{case}
             <p class="project-status">{t(status)}</p>
             <div class="project-links">
-              <a class="text-link" href="{url}" target="_blank" rel="noopener noreferrer"><span>{t(link_key)}</span> @@ICON:ext@@</a>{store_link}
+              <a class="text-link" href="{url}" target="_blank" rel="noopener noreferrer"><span>{t(link_key)}</span> @@ICON:ext@@</a>{store_links}
             </div>
           </div>
 {gal}
@@ -181,7 +181,8 @@ CASE_GY = """
 PROJ = [
  project('proyecto-merqox','MERQOX','mqKind','badgeAppStore','is-live','mqDesc','mqStatusNote','mqLink','https://merqox.com',
          gallery('merqox-gallery', MQ, False, 'MERQOX', 'demoData'),
-         store=('mqStoreLink', 'https://apps.apple.com/us/app/merqox/id6825904090')),
+         stores=[('mqStoreLink', 'https://apps.apple.com/us/app/merqox/id6825904090'),
+                 ('mqPlayLink', 'https://play.google.com/store/apps/details?id=com.yanobat.merqox')]),
  project('proyecto-trivlo','TRIVLO','trKind','badgeSoon','is-soon','trDesc','trStatusNote','trLink','https://trivlopro.com',
          gallery('trivlo-gallery', TR, True, 'TRIVLO')),
  project('proyecto-gy','GY Roadside Solutions','gyKind','badgeLiveClient','is-live','gyDesc','gyStatusNote','gyLink','https://gyroadsidesolutions.com',
@@ -238,7 +239,7 @@ GUIDE_SOURCES = [
     ('gSrc6', 'https://www.smartling.com/blog/translation-rates'),
     ('gSrc7', 'https://developers.google.com/search/docs/fundamentals/do-i-need-seo'),
 ]
-GUIDE_FAQ = [(f'gQ{k}', f'gA{k}') for k in range(1, 6)]
+GUIDE_FAQ = [(f'gQ{k}', f'gA{k}') for k in (1, 2, 3, 4, 6, 5)]
 # App page: market data and store rules from these sources; prices reuse svc1*.
 APP_SOURCES = [
     ('apSrc1', 'https://clutch.co/directory/mobile-application-developers/pricing'),
@@ -358,6 +359,8 @@ PAGES = {
     'apps':  {'paths': {'en': 'app-development/', 'es': 'es/desarrollo-de-apps/'}, 'main': A, 'title': 'apTitle', 'desc': 'apMetaDesc',
               'og_type': 'website', 'preload': '', 'scripts': '', 'assets': 6, 'crumb': 'apCrumb', 'faq': APP_FAQ},
 }
+GUIDE_EN_IDS = {'tipos': 'types', 'factores': 'factors', 'mantenimiento': 'maintenance', 'alertas': 'alerts',
+               'preguntas': 'faq', 'fuentes': 'sources'}
 GUIDE_DATE = '2026-11-25'  # datePublished / dateModified of the guide; update dateModified when its figures change
 
 def org_node(i):
@@ -432,6 +435,15 @@ def render(page, lang):
     # Citations: [[n]] -> superscript link to source n in the guide's source list.
     out = re.sub(r'\s*\[\[(\d)\]\]', lambda m: f'<sup class="cite">[<a href="#fuente-{m.group(1)}"><span class="bdv-sr-only">{html.escape(S["gSrcAria"][i])} </span>{m.group(1)}</a>]</sup>', out)
     assert '@@' not in out and '§' not in out and '[[' not in out
+    if page == 'guide':
+        # The Spanish answer to the transparent-pricing question links to maintenance costs and the quote form.
+        if lang == 'es':
+            a6 = html.escape(S['gA6'][0], quote=True)
+            assert out.count(a6 + '</p>') == 1
+            out = out.replace(a6 + '</p>', a6 + ' Consulta los <a href="#mantenimiento">costos de mantenimiento web</a> o <a href="/#cotizar">solicita una consulta gratis</a>.</p>')
+        else:  # the English guide uses English section ids
+            for es_id, en_id in GUIDE_EN_IDS.items():
+                out = out.replace(f'id="{es_id}"', f'id="{en_id}"').replace(f'href="#{es_id}"', f'href="#{en_id}"')
     if page == 'home':
         assert 'class="cite"' not in out
     out, n_assets = re.subn(r'(href|src)="/((?:css|js)/[\w.-]+\.(?:css|js))"', versioned, out)
